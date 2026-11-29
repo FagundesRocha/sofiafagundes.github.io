@@ -529,7 +529,7 @@ function criarModalProjeto(p){
   const evidencias = criarEl('section', 'modal-section');
   evidencias.append(
     criarEl('h3', null, 'Evidências Visuais'),
-    criarEl('p', 'modal-question', 'Insira materiais e imagens produzidos, com uma breve descrição de cada um.'),
+    criarEl('p', 'modal-question', 'Materiais e imagens produzidos, com uma breve descrição de cada um.'),
     grade
   );
 
