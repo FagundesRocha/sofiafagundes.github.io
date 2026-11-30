@@ -547,7 +547,7 @@
           "perguntas": [
             {
               "pergunta": "Resuma as principais teorias, conceitos e metodologias aprendidas.",
-              "resposta": "INTERAÇÃO COM APIS, INTRODUÇÃO AO DESENVOLVIMENTO DE PROJETOS (EAD), TESTES DE BACK-END."
+              "resposta": "INTERAÇÃO COM APIS, INTRODUÇÃO AO DESENVOLVIMENTO DE PROJETOS (EAD), TESTES DE BACK-END E TESTES DE FRONT-END."
             }
           ]
         },
@@ -560,7 +560,7 @@
             },
             {
               "pergunta": "Mencione alguma atividade, discussão ou exemplo apresentado pelo professor ou colegas que tenha ajudado no seu aprendizado.",
-              "resposta": "As aulas que demostravam a api interagindo eram muito interssantes e divertidas."
+              "resposta": "Neste terceiro bimestre tivemos um trabalho complexo para criar um site voltado aos jogos estudantis, foi uma experiência muito legal e educativa, me ensinou muitas coisas novas na programação como por exemplo fazer deploy e adicionar libras em sites, além disso as aulas que demostravam a api interagindo eram muito interssantes e divertidas."
             },
             {
               "pergunta": "Explique um conceito aprendido e como ele pode ser aplicado no seu cotidiano.",
@@ -588,7 +588,7 @@
             },
             {
               "pergunta": "Mencione alguma atividade, discussão ou exemplo apresentado pelo professor ou colegas que tenha ajudado no seu aprendizado.",
-              "resposta": "Graças aos projetos colocamos em prática o que aprendemos durante o ano letivo."
+              "resposta": "Graças aos projetos integradores colocamos em prática o que aprendemos durante o ano letivo e solucionamos uma demanda da indústria."
             },
             {
               "pergunta": "Explique um conceito aprendido e como ele pode ser aplicado no seu cotidiano.",

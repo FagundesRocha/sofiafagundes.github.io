@@ -1,5 +1,5 @@
 /* =========================================================
-   PORTFÓLIO — THEODOR FAGUNDES
+   PORTFÓLIO — FAGUNDES
    Paleta e tipografia unificadas a partir da seção Home
    ========================================================= */
 
@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none;}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
 ::selection{background:var(--violet);color:#000;}
 
-/* ---------- CANVAS DE PARTÍCULAS (fundo único de toda a página) ---------- */
+
 #universe{
   position:fixed;
   inset:0;
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
   pointer-events:none;
 }
 
-/* ---------- HEADER FIXO ---------- */
+
 header{
   position:fixed;
   top:0;left:0;right:0;
@@ -102,13 +102,13 @@ nav a.active{color:var(--star);}
 nav a:hover::after,
 nav a.active::after{width:100%;}
 
-/* ---------- MAIN / SEÇÕES ---------- */
+
 main{
   position:relative;
   z-index:5;
 }
 
-/* ===================== 1. HOME ===================== */
+
 .section-home{
   position:relative;
   min-height:100vh;
@@ -236,7 +236,7 @@ main{
   color:var(--dim);
 }
 
-/* Indicador de rolagem no fim da Home */
+
 .scroll-hint{
   position:absolute;
   bottom:36px;
@@ -263,7 +263,7 @@ main{
   100%{opacity:0; transform:translateY(14px);}
 }
 
-/* ===================== SEÇÕES GENÉRICAS (Matérias / Projetos / Reflexão) ===================== */
+
 .section-block{
   position:relative;
   padding:120px 6% 40px;
@@ -294,7 +294,7 @@ main{
   margin:0 auto;
 }
 
-/* ---------- CARDS (Matérias / Projetos) ---------- */
+
 .cards{
   width:100%;
   display:grid;
@@ -440,7 +440,7 @@ main{
   outline-offset:3px;
 }
 
-/* Identidade de cor por matéria — tons alinhados à paleta violeta/ciano */
+
 .matematica{ background:linear-gradient(145deg,#3a2e73,#1c1533); border:1px solid rgba(124,108,246,0.45); }
 .linguagens{ background:linear-gradient(145deg,#5a2e73,#2a1533); border:1px solid rgba(179,0,255,0.35); }
 .humanas   { background:linear-gradient(145deg,#0f5b57,#0a2e2c); border:1px solid rgba(51,214,192,0.45); }
@@ -456,7 +456,7 @@ main{
     color: #00f3b2;
 }
 
-/* ---------- LINHA DO TEMPO / REFLEXÃO ---------- */
+
 .timeline{
   position:relative;
   max-width:1100px;
@@ -505,7 +505,6 @@ main{
   list-style:none;
 }
 
-/* ---------- FOOTER ---------- */
 .site-footer{
   position:relative;
   z-index:5;
@@ -518,7 +517,7 @@ main{
   border-top:1px solid var(--line);
 }
 
-/* ===================== MODAIS (Matérias / Projetos) ===================== */
+
 .modal{
   position:fixed;
   inset:0;
@@ -673,7 +672,7 @@ main{
   padding:16px 18px;
 }
 
-/* ---------- Evidências visuais (imagens dos projetos) ---------- */
+
 .evidence-grid{
   margin-top:18px;
   display:grid;
@@ -712,7 +711,6 @@ main{
   text-align:center;
 }
 
-/* ===================== ANIMAÇÕES DE SCROLL ===================== */
 .reveal{
   opacity:0;
   transform:translateY(40px);
@@ -728,7 +726,7 @@ main{
 .cards .card.reveal{transition-delay:var(--delay, 0s);}
 .timeline .container.reveal{transition-delay:var(--delay, 0s);}
 
-/* ===================== RESPONSIVO ===================== */
+
 @media (max-width:880px){
   header{padding:20px 24px;}
   nav{gap:22px;}
@@ -769,7 +767,7 @@ main{
   .reveal{opacity:1; transform:none;}
 }
 
-/* ===================== 2.5 CÓDIGOS (vídeo + bloco de código) ===================== */
+
 .codigos-wrap{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -852,7 +850,7 @@ main{
   padding:0 20px;
 }
 
-/* --- bloco de código --- */
+
 .code-toolbar{
   display:flex;
   gap:10px;
@@ -879,7 +877,7 @@ main{
   outline-offset:2px;
 }
 
-/* botão pequeno reutilizável (vídeo e código) */
+
 .botao-mini{
   padding:9px 16px;
   border-radius:50px;
@@ -912,7 +910,7 @@ main{
   }
 }
 
-/* ===================== FILTRO DE BIMESTRE (Matérias) ===================== */
+
 .bimestre-filter{
   display:flex;
   flex-wrap:wrap;
@@ -965,7 +963,7 @@ main{
   border-color:transparent;
 }
 
-/* painéis de conteúdo por bimestre dentro dos modais */
+
 .bimestre-panel{
   display:flex;
   flex-direction:column;
@@ -973,7 +971,7 @@ main{
 }
 .bimestre-panel[hidden]{display:none;}
 
-/* pequeno "pulso" nos cards quando o bimestre muda */
+
 .cards-materias.is-switching .card{
   animation:bimPulse .45s ease;
 }
@@ -987,7 +985,7 @@ main{
   .bimestre-filter-label{width:100%; justify-content:center; margin:0 0 4px;}
 }
 
-/* código somente leitura */
+
 pre.code-textarea{
   margin:0;
   overflow:auto;
@@ -1015,9 +1013,9 @@ pre.code-textarea code{ font-family:inherit; }
   .section-home{ padding-top:140px; }
 }
 
-/* ---------- Estados de carregamento / erro do conteúdo vindo da API ---------- */
+
 .estado-api{
-  grid-column:1 / -1;           /* ocupa a largura toda quando está dentro de uma grade de cards */
+  grid-column:1 / -1;           
   text-align:center;
   color:var(--dim);
   padding:2rem 1rem;

@@ -1,5 +1,5 @@
 /* =========================================================
-   PORTFÓLIO — THEODOR FAGUNDES  (front-end)
+   PORTFÓLIO — FAGUNDES  (front-end)
    1) Universo de partículas (Canvas puro, otimizado)
    2) Animações de scroll (Intersection Observer — Fade + Slide-up)
    3) Scroll-spy simples do menu (marca o link ativo)
@@ -9,8 +9,6 @@
    7) CONTEÚDO VINDO DA API (back-end)  ← novo
    8) Inicialização (ordem em que tudo é ligado)  ← novo
    ========================================================= */
-
-/* ---------- 1) UNIVERSO DE PARTÍCULAS ---------- */
 (function particles(){
   const canvas = document.getElementById('universe');
   const ctx = canvas.getContext('2d');
@@ -31,7 +29,7 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // densidade calculada pela área da viewport, mantém leve em qualquer tela
+
   const STAR_COUNT = Math.floor((window.innerWidth * window.innerHeight) / 9000);
 
   const stars = [];
@@ -48,7 +46,7 @@
     });
   }
 
-  // trilha de cometa que segue o cursor e some gradualmente
+  
   const trail = [];
   const MAX_TRAIL = 60;
 
@@ -81,7 +79,7 @@
       const tw = reduceMotion ? 0 : Math.sin(t*s.twSpeed + s.twPhase)*0.25;
       const alpha = Math.max(0, s.baseAlpha + tw);
 
-      // leve atração em direção ao cursor para estrelas próximas
+     
       if(mouse.active){
         const dx = mouse.x - s.x;
         const dy = mouse.y - s.y;
@@ -98,7 +96,6 @@
       ctx.fill();
     }
 
-    // constelações: linhas finas entre estrelas próximas ao cursor
     if(mouse.active){
       const near = [];
       for(const s of stars){
@@ -123,7 +120,7 @@
       }
     }
 
-    // trilha do cursor que some gradualmente
+    
     for(let i = trail.length - 1; i >= 0; i--){
       const p = trail[i];
       p.life -= 0.028;
@@ -143,7 +140,6 @@
 
   draw();
 
-  // pausa a animação quando a aba não está visível, economizando CPU/bateria
   document.addEventListener('visibilitychange', ()=>{
     if(document.hidden){
       cancelAnimationFrame(rafId);
@@ -153,7 +149,7 @@
   });
 })();
 
-/* ---------- 2) ANIMAÇÕES DE SCROLL (Fade-in + Slide-up) ---------- */
+
 function iniciarScrollReveal(){
   const items = document.querySelectorAll('.reveal');
 
@@ -183,7 +179,7 @@ function iniciarScrollReveal(){
   items.forEach(el => observer.observe(el));
 }
 
-/* ---------- 3) SCROLL-SPY DO MENU ---------- */
+
 (function scrollSpy(){
   const sections = ['home','materias','codigos','projetos'].map(id => document.getElementById(id));
   const links = document.querySelectorAll('.nav-link');
@@ -202,13 +198,7 @@ function iniciarScrollReveal(){
   sections.forEach(sec => { if(sec) spyObserver.observe(sec); });
 })();
 
-/* ---------- 4) MODAIS (Matérias e "Meu papel" dos Projetos) ----------
-   IMPORTANTE: só roda DEPOIS que os cards/modais foram criados (seção 7),
-   por isso virou uma função chamada na seção 8.
-   Qualquer elemento com [data-modal="algum-id"] abre o modal com esse
-   mesmo id. Fecha ao clicar no X, no fundo escuro ou ao pressionar Esc.
-   Guarda o último elemento focado para devolver o foco a ele ao fechar
-   (bom para quem navega pelo teclado). */
+
 function iniciarModais(){
   const openers = document.querySelectorAll('[data-modal]');
   const modalsList = document.querySelectorAll('.modal');
@@ -256,9 +246,7 @@ function iniciarModais(){
   });
 }
 
-/* ---------- 5) ABA "CÓDIGOS" ----------
-   Vídeo e código ficam fixos no HTML (iguais para todos os visitantes).
-   Aqui só existe o botão "Copiar". */
+
 (function abaCodigos(){
   const codeArea = document.getElementById('codeArea');
   const copyCodeBtn = document.getElementById('copyCodeBtn');
@@ -279,11 +267,7 @@ function iniciarModais(){
   });
 })();
 
-/* ---------- 6) FILTRO DE BIMESTRE (Matérias) ----------
-   Os botões 1º–4º escolhem o bimestre ativo. Isso:
-   - atualiza o texto dos cards ("Ver 2º bimestre") e o cabeçalho dos modais;
-   - mostra nos modais apenas o painel [data-bimestre] correspondente.
-   A escolha fica salva no navegador (localStorage). */
+
 function iniciarFiltroBimestre(){
   const buttons = document.querySelectorAll('.bimestre-btn');
   if(!buttons.length) return;
@@ -328,19 +312,7 @@ function iniciarFiltroBimestre(){
 }
 
 
-/* ---------- 7) CONTEÚDO VINDO DA API (BACK-END) ----------
-   Antes, os cards e textos eram escritos direto no HTML. Agora o navegador
-   pede os dados ao servidor (fetch) e o script monta os cards e pop-ups.
 
-   Fluxo:  navegador ──fetch──▶ GET /api/materias ──▶ servidor ──▶ banco SQL (SQLite)
-
-   Para EDITAR o conteúdo, não mexa aqui: altere os arquivos da pasta /data e rode npm run seed
-   (materias.json, projetos.json, reflexoes.json). Veja o README.md.
-
-   Segurança: usamos textContent (e não innerHTML), então nenhum texto vindo
-   da API consegue injetar HTML/JS na página. */
-
-// Endereço da API: lido da <meta name="api-base"> do index.html
 const metaApi = document.querySelector('meta[name="api-base"]');
 const API = ((metaApi && metaApi.content) || '').replace(/\/+$/, '') + '/api';
 
@@ -351,9 +323,7 @@ async function buscarNaApi(caminho){
   return resposta.json();
 }
 
-/* --- pequenos ajudantes para criar elementos HTML --- */
 
-// criarEl('p', 'classe-css', 'texto')  →  <p class="classe-css">texto</p>
 function criarEl(tag, classe, texto){
   const el = document.createElement(tag);
   if(classe) el.className = classe;
@@ -361,14 +331,14 @@ function criarEl(tag, classe, texto){
   return el;
 }
 
-// criarIcone('fa-solid fa-leaf')  →  <i class="fa-solid fa-leaf"></i>
+
 function criarIcone(classes){
   const i = document.createElement('i');
   i.className = classes;
   return i;
 }
 
-/* --- estrutura base de um modal (pop-up) --- */
+
 function criarModal({ id, icone, eyebrow, titulo, subtitulo, corpo }){
   const modal = criarEl('div', 'modal');
   modal.id = id;
@@ -427,7 +397,7 @@ function criarCardMateria(m){
   const professores = criarEl('p');
   professores.append(criarIcone('fa-regular fa-user'), ' ' + m.professores);
 
-  // o número do bimestre (js-bim-label) é atualizado pelo filtro (seção 6)
+
   const dica = criarEl('span', 'card-hint');
   dica.append('Ver ', criarEl('span', 'js-bim-label', '1º'), ' bimestre ', criarIcone('fa-solid fa-arrow-right'));
 
@@ -435,7 +405,7 @@ function criarCardMateria(m){
   return card;
 }
 
-// Um painel por bimestre; o filtro (seção 6) mostra só o escolhido
+
 function criarPainelBimestre(bim, secoes){
   const painel = criarEl('div', 'bimestre-panel');
   painel.setAttribute('data-bimestre', bim);
@@ -481,7 +451,7 @@ function renderizarMaterias(materias, alvo){
   document.getElementById('modais').append(...materias.map(criarModalMateria));
 }
 
-/* --- PROJETOS --- */
+
 
 function criarCardProjeto(p){
   const card = criarEl('div', 'card ' + p.classe + ' reveal');
@@ -499,7 +469,7 @@ function criarCardProjeto(p){
 }
 
 function criarModalProjeto(p){
-  // Seção "Minha Atuação"
+
   const atuacao = criarEl('section', 'modal-section');
   atuacao.append(
     criarEl('h3', null, 'Minha Atuação'),
@@ -507,7 +477,7 @@ function criarModalProjeto(p){
     criarEl('p', 'modal-answer', p.atuacao)
   );
 
-  // Seção "Evidências Visuais": imagem real (se houver) ou quadro vazio
+ 
   const grade = criarEl('div', 'evidence-grid');
   (p.evidencias || []).forEach(ev => {
     const figura = criarEl('figure', 'evidence-item');
@@ -548,7 +518,7 @@ function renderizarProjetos(projetos, alvo){
   document.getElementById('modais').append(...projetos.map(criarModalProjeto));
 }
 
-/* --- REFLEXÕES (linha do tempo) --- */
+
 
 function renderizarReflexoes(reflexoes, alvo){
   alvo.replaceChildren(...reflexoes.map((r, i) => {
@@ -573,10 +543,7 @@ function renderizarReflexoes(reflexoes, alvo){
   }));
 }
 
-/* --- junta tudo: busca os 3 recursos ao mesmo tempo --- */
 
-// Mostra o resultado de UMA requisição na sua área da página.
-// Se falhar (servidor desligado, por exemplo), mostra um aviso só naquela área.
 function mostrarResultado(resultado, idDaLista, rotulo, renderizar){
   const alvo = document.getElementById(idDaLista);
   if(!alvo) return;
@@ -602,7 +569,7 @@ function mostrarResultado(resultado, idDaLista, rotulo, renderizar){
 }
 
 async function carregarConteudo(){
-  // allSettled: se uma requisição falhar, as outras continuam funcionando
+
   const [materias, projetos, reflexoes] = await Promise.allSettled([
     buscarNaApi('/materias'),
     buscarNaApi('/projetos'),
@@ -614,11 +581,7 @@ async function carregarConteudo(){
   mostrarResultado(reflexoes, 'lista-reflexoes', 'as reflexões', renderizarReflexoes);
 }
 
-/* ---------- 8) INICIALIZAÇÃO ----------
-   A ORDEM IMPORTA: primeiro desenhamos os cards/modais com os dados da API,
-   e só depois ligamos as animações, os pop-ups e o filtro (eles precisam
-   que os elementos já existam na página). O "finally" garante que o site
-   continue funcionando mesmo se a API estiver fora do ar. */
+
 (async function iniciar(){
   try{
     await carregarConteudo();

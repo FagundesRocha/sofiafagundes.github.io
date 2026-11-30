@@ -6,10 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title> Fagundes — Portfólio</title>
 
-  <!-- ENDEREÇO DA API (back-end).
-       Deixe vazio ("") quando o site e a API estão no MESMO servidor (o normal).
-       Se o site ficar em outro lugar (ex.: GitHub Pages), coloque aqui o endereço
-       do servidor, sem barra no final. Ex.: content="https://meu-portfolio.onrender.com" -->
   <meta name="api-base" content="">
 
   <!-- Fontes -->
@@ -86,7 +82,7 @@
           detalhes.</p>
       </div>
 
-      <!-- Filtro de bimestre: define qual bimestre aparece nos cards e nos modais -->
+      <!-- Filtro de bimestre -->
       <div class="bimestre-filter" role="group" aria-label="Filtrar por bimestre">
         <span class="bimestre-filter-label"><i class="fa-regular fa-calendar"></i> Bimestre</span>
         <button type="button" class="bimestre-btn is-active" data-bimestre="1" aria-pressed="true">1º</button>
@@ -96,8 +92,6 @@
       </div>
 
       <div class="cards cards-materias" id="lista-materias">
-        <!-- Os cards são criados pelo script.js com os dados da API (GET /api/materias).
-             Para editar o conteúdo, altere o arquivo data/materias.json -->
         <p class="estado-api">Carregando matérias…</p>
       </div>
     </section>
@@ -112,7 +106,7 @@
 
       <div class="codigos-wrap">
 
-        <!-- Vídeo fixo (YouTube, não listado) -->
+        <!-- Vídeo fixo -->
         <div class="codigos-box video-box">
           <h3><i class="fa-solid fa-video"></i> Vídeo</h3>
 
@@ -193,13 +187,7 @@ module.exports = { porModalidade: asyncHandler(porModalidade), geral: asyncHandl
     Portfólio Sofia Fagundes Rocha — 3° D — Informática.
   </footer>
 
-  <!-- =====================================================================
-     MODAIS (pop-ups de matérias e projetos)
-     São criados pelo script.js a partir dos dados da API, dentro desta div.
-     Conteúdo das matérias ........ data/materias.json
-     Conteúdo dos projetos ........ data/projetos.json
-     (para trocar uma imagem de evidência, veja o README.md)
-     ===================================================================== -->
+
   <div id="modais"></div>
 
   <script src="script.js" defer></script>
