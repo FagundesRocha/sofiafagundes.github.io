@@ -1,4 +1,4 @@
-# Portfólio — Theodor Fagundes (3º D — Informática)
+# Portfólio — Fagundes (3º D — Informática)
 
 Portfólio escolar com **front-end** (HTML/CSS/JS) e **back-end** próprio: uma **API REST** feita com **Node.js, Express e Sequelize**, com banco de dados **SQL (SQLite)**. O site busca as matérias, projetos e reflexões na API usando `fetch`.
 
